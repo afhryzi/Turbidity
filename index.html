@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Turbidity Nira Encer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .kalkulator {
+            background-color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+        h2 {
+            text-align: center;
+            font-size: 24px;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #444;
+            margin-top: 15px;
+            display: block;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 20px;
+        }
+        input:focus {
+            border-color: #28a745;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 18px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        button:active {
+            background-color: #1e7e34;
+        }
+        .hasil-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .hasil-box strong {
+            font-size: 16px;
+            color: #555;
+        }
+        #hasil-desimal {
+            font-size: 20px;
+            color: #666;
+            display: block;
+            margin-bottom: 15px;
+            margin-top: 5px;
+        }
+        #hasil-bulat {
+            font-size: 45px;
+            font-weight: bold;
+            color: #28a745;
+            display: block;
+            margin-top: 5px;
+        }
+        .error {
+            color: #dc3545;
+            font-size: 16px;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kalkulator">
+        <h2>Kalkulator Turbidity<br>Nira Encer</h2>
+        
+        <label for="abs">Nilai Absorbansi :</label>
+        <input type="number" id="abs" step="any">
+        
+        <label for="brix">Nilai Brix :</label>
+        <input type="number" id="brix" step="any">
+        
+        <button onclick="hitungTurbidity()">HITUNG</button>
+
+        <div id="pesan-error" class="error"></div>
+
+        <div class="hasil-box">
+            <strong>Hasil Turbidity (Desimal):</strong>
+            <span id="hasil-desimal">-</span>
+            
+            <strong>Hasil Pembulatan:</strong>
+            <span id="hasil-bulat">-</span>
+        </div>
+    </div>
+
+    <script>
+        function hitungTurbidity() {
+            var abs = parseFloat(document.getElementById('abs').value);
+            var brix = parseFloat(document.getElementById('brix').value);
+            var pesanError = document.getElementById('pesan-error');
+
+            pesanError.innerHTML = "";
+
+            if (isNaN(abs) || isNaN(brix)) {
+                pesanError.innerHTML = "Isi kedua angka terlebih dahulu!";
+                return;
+            }
+            if (brix === 0) {
+                pesanError.innerHTML = "Nilai Brix tidak boleh 0!";
+                return;
+            }
+
+            var standar = 0.068;
+            var volume = 50;
+            var konstantaBrix = 15;
+
+            var turbidity = (abs / standar) * volume * (konstantaBrix / brix);
+
+            document.getElementById('hasil-desimal').innerHTML = turbidity.toFixed(2);
+            document.getElementById('hasil-bulat').innerHTML = Math.round(turbidity);
+        }
+    </script>
+
+</body>
+</html>
